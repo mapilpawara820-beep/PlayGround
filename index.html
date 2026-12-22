@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#8edcff">
+  <title>Blocky World Tycoon</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="3D tycoon island"></canvas>
+    <div class="sky-wash"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">▦</div><div><b>BLOCKY WORLD</b><small>TYCOON EMPIRE</small></div></div>
+      <div class="resources">
+        <div class="resource coin"><span class="resource-icon">¢</span><div><small>COINS</small><b id="coins">500</b></div><button id="collect" title="Collect earnings">＋</button></div>
+        <div class="resource gem"><span class="resource-icon">◆</span><div><small>GEMS</small><b id="gems">12</b></div></div>
+      </div>
+      <button class="avatar" id="profile" title="Your empire level">⭐ <b id="level">1</b></button>
+    </header>
+    <section class="island-label"><span class="live-dot"></span><div><b id="worldName">GREEN GRASS ISLAND</b><small><span id="population">4</span> happy neighbors · <span id="income">0</span>/min</small></div><button id="worldButton" aria-label="Choose world">⌄</button></section>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="floating-note" id="floatNote">Tap a building to collect!</div>
+    <aside class="left-tools">
+      <button class="tool active" data-panel="build"><span>🏗️</span><small>BUILD</small></button>
+      <button class="tool" data-panel="farm"><span>🌱</span><small>FARM</small></button>
+      <button class="tool" data-panel="mine"><span>⛏️</span><small>MINE</small></button>
+      <button class="tool" data-panel="worlds"><span>🌎</span><small>WORLDS</small></button>
+      <button class="tool" data-panel="pets"><span>🐾</span><small>PETS</small></button>
+    </aside>
+    <section class="panel" id="panel">
+      <div class="panel-heading"><div><span class="eyebrow" id="panelEyebrow">MAKE IT YOURS</span><h2 id="panelTitle">Build your town</h2></div><button class="close-panel" id="closePanel">×</button></div>
+      <div id="panelContent"></div>
+    </section>
+    <div class="right-actions">
+      <button class="action-card" id="missionButton"><span class="action-emoji">📋</span><span><b>MISSIONS</b><small id="missionText">Build your first shop!</small></span><i>›</i></button>
+      <button class="action-card" id="rewardButton"><span class="action-emoji">🎁</span><span><b>DAILY GIFT</b><small id="rewardText">Ready to claim</small></span><i>›</i></button>
+    </div>
+    <div class="bottom-hud"><div class="hint"><span>🖱️</span> Drag to look <b>·</b> WASD to move <b>·</b> tap a building to collect</div><button id="zoomOut">−</button><button id="zoomIn">＋</button></div>
+    <div class="mobile-controls"><div class="joy" id="joystick"><span></span></div><button id="mobileBuild">🏗️</button></div>
+    <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
